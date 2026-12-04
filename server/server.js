@@ -19,6 +19,7 @@ app.use(cors({
 
 app.use(express.json({ limit: "10kb" }));
 
+// Connect to MongoDB before handling requests
 app.use(async (req, res, next) => {
   try {
     await connectDB();
@@ -37,9 +38,11 @@ app.get("/", (req, res) => {
   });
 });
 
+// API routes
 app.use("/api/auth", authRoutes);
 app.use("/api/tasks", taskRoutes);
 
+// Handle unknown routes
 app.use((req, res) => {
   res.status(404).json({
     message: "Route not found."
