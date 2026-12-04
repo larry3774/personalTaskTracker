@@ -30,6 +30,7 @@ app.use(async (req, res, next) => {
   }
 });
 
+// Health check
 app.get("/", (req, res) => {
   res.status(200).json({
     message: "Personal Task Tracker API is running!"
