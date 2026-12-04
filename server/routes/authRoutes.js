@@ -7,10 +7,8 @@ import {
 
 const router = express.Router();
 
-// Registration
 router.post("/register", registerUser);
 
-// Login
 router.post("/login", loginUser);
 
 export default router;
