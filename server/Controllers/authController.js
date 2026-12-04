@@ -2,7 +2,6 @@ import User from "../models/User.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 
-// Generate authentication token
 const generateToken = (userId) => {
   return jwt.sign(
     { userId },
@@ -11,7 +10,6 @@ const generateToken = (userId) => {
   );
 };
 
-// REGISTER USER
 export const registerUser = async (req, res) => {
   try {
     const { name, email, password } = req.body;
@@ -67,7 +65,6 @@ export const registerUser = async (req, res) => {
   }
 };
 
-// LOGIN USER
 export const loginUser = async (req, res) => {
   try {
     const { email, password } = req.body;
