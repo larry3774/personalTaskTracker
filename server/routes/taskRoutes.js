@@ -4,10 +4,8 @@ import protect from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
-// All routes below require authentication
 router.use(protect);
 
-// CREATE TASK
 router.post("/", async (req, res) => {
   try {
     const { title, description } = req.body;
@@ -51,7 +49,6 @@ router.post("/", async (req, res) => {
   }
 });
 
-// GET ALL TASKS BELONGING TO LOGGED-IN USER
 router.get("/", async (req, res) => {
   try {
     const tasks = await Task.find({
@@ -66,7 +63,6 @@ router.get("/", async (req, res) => {
   }
 });
 
-// UPDATE TASK
 router.put("/:id", async (req, res) => {
   try {
     const { title, description, status } = req.body;
@@ -153,7 +149,6 @@ router.put("/:id", async (req, res) => {
   }
 });
 
-// DELETE TASK
 router.delete("/:id", async (req, res) => {
   try {
     const task = await Task.findOneAndDelete({
