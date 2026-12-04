@@ -1,8 +1,8 @@
-POST http://localhost:5000/api/auth/register
+POST https://personal-task-tracker-api.vercel.app/api/auth/register
 Content-Type: application/json
 
 {
-  "name": "Lanre Ayodeji",
-  "email": "larrysample5000@gmail.com",
-  "password": "Larrysample"
+  "name": "larrycool",
+  "email": "larrycool@example.com",
+  "password": "larry-password"
 }
