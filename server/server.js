@@ -14,42 +14,35 @@ const app = express();
 app.use(helmet());
 
 app.use(cors({
-  origin: process.env.CLIENT_URL,
+  origin: process.env.CLIENT_URL
 }));
 
 app.use(express.json({ limit: "10kb" }));
 
-// Health check
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    res.status(500).json({
+      message: "Database connection failed."
+    });
+  }
+});
+
 app.get("/", (req, res) => {
   res.status(200).json({
-    message: "Personal Task Tracker API is running!",
+    message: "Personal Task Tracker API is running!"
   });
 });
 
-// API routes
 app.use("/api/auth", authRoutes);
 app.use("/api/tasks", taskRoutes);
 
-// Handle unknown routes
 app.use((req, res) => {
   res.status(404).json({
-    message: "Route not found.",
+    message: "Route not found."
   });
 });
 
-const PORT = process.env.PORT || 5000;
-
-const startServer = async () => {
-  try {
-    await connectDB();
-
-    app.listen(PORT, () => {
-      console.log(`Server running on port ${PORT}`);
-    });
-  } catch (error) {
-    console.error("Server startup failed:", error.message);
-    process.exit(1);
-  }
-};
-
-startServer();
+export default app;
